@@ -1,0 +1,376 @@
+/*
+  ============================================================
+  globals.css — DCode Global Styles
+  ============================================================
+
+  MENTOR NOTE:
+  This file is loaded once and applies to EVERY page.
+  Think of it like the "rules of the house" — fonts, colors,
+  spacing defaults all live here.
+
+  CSS Variables (--var-name) are like constants in programming.
+  We define our brand colors ONCE here, and use them everywhere.
+  If the client says "change the nav color", we change ONE line.
+  ============================================================
+*/
+
+/* ── 1. IMPORT FONT ─────────────────────────────────────────
+   We import "DM Sans" from Google Fonts.
+   It's clean, modern, and great for dashboards.
+   The @import must be the VERY FIRST line in CSS.
+   ─────────────────────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap');
+
+/* ── 2. CSS VARIABLES (Design Tokens) ───────────────────────
+   These are our brand colors. Using variables means:
+   - Change once → updates everywhere
+   - Easy to read: "color: var(--navy)" is clearer than "#355872"
+   ─────────────────────────────────────────────────────────── */
+:root {
+  /* Brand Colors (from your spec) */
+  --navy:       #355872;   /* navbar background */
+  --sky:        #7AAACE;   /* buttons, links, accents */
+  --pale-sky:   #9CD5FF;   /* highlights, badges, hover states */
+  --bg:         #F7F8F0;   /* main page background (off-white/cream) */
+
+  /* Derived Colors (built from the brand) */
+  --navy-dark:  #243d52;   /* darker navy for hover states */
+  --navy-light: #4a7290;   /* lighter navy for secondary nav items */
+  --sky-dark:   #5a8aae;   /* darker sky blue for button hover */
+  --white:      #ffffff;
+  --text:       #1a2a36;   /* almost-black for body text */
+  --text-muted: #6b7c8a;   /* gray for helper text, timestamps */
+  --border:     #dde3e7;   /* light gray borders */
+  --success:    #4caf7d;   /* green for AC verdict */
+  --error:      #e05252;   /* red for WA verdict */
+  --warning:    #e09a30;   /* orange for TLE verdict */
+  --card-bg:    #ffffff;   /* card / panel backgrounds */
+
+  /* Spacing Scale — consistent spacing throughout the app */
+  --space-xs:   4px;
+  --space-sm:   8px;
+  --space-md:   16px;
+  --space-lg:   24px;
+  --space-xl:   40px;
+  --space-2xl:  64px;
+
+  /* Border Radius */
+  --radius-sm:  6px;
+  --radius-md:  10px;
+  --radius-lg:  16px;
+  --radius-full: 9999px;  /* pill shape */
+
+  /* Shadows */
+  --shadow-sm:  0 1px 3px rgba(53, 88, 114, 0.08);
+  --shadow-md:  0 4px 16px rgba(53, 88, 114, 0.12);
+  --shadow-lg:  0 8px 32px rgba(53, 88, 114, 0.16);
+
+  /* Typography */
+  --font-body:  'DM Sans', sans-serif;
+  --font-mono:  'Space Mono', monospace;  /* for code, routes, verdicts */
+}
+
+/* ── 3. CSS RESET ────────────────────────────────────────────
+   Browsers have different default styles (margin on <body>, etc).
+   This "reset" removes those inconsistencies so we start fresh.
+   box-sizing: border-box means padding is included IN the width.
+   (Without it, padding adds to the width — very confusing!)
+   ─────────────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ── 4. BASE BODY STYLES ─────────────────────────────────────
+   These styles apply to the entire page body.
+   ─────────────────────────────────────────────────────────── */
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.6;          /* space between lines of text */
+  font-size: 16px;
+  min-height: 100vh;         /* page is at least full screen tall */
+  -webkit-font-smoothing: antialiased;  /* smoother text rendering */
+}
+
+/* ── 5. ANCHOR TAGS (Links) ──────────────────────────────────
+   Remove default blue underline. We'll style links ourselves.
+   ─────────────────────────────────────────────────────────── */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ── 6. IMAGES ───────────────────────────────────────────────
+   Make all images responsive by default.
+   max-width: 100% means images never overflow their container.
+   ─────────────────────────────────────────────────────────── */
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* ── 7. REUSABLE UTILITY CLASSES ─────────────────────────────
+   These are small, single-purpose classes you can mix and match.
+   Think of them like LEGO bricks.
+   ─────────────────────────────────────────────────────────── */
+
+/* Container — centers content and limits max width */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 var(--space-lg);
+}
+
+/* Card — the white box used for content panels */
+.card {
+  background: var(--card-bg);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  padding: var(--space-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+/* ── 8. BUTTON STYLES ────────────────────────────────────────
+   We have two button types:
+   - .btn-primary: solid navy background (main action)
+   - .btn-secondary: outlined style (secondary action)
+   ─────────────────────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: 10px 20px;
+  border-radius: var(--radius-md);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;            /* hand cursor on hover */
+  border: none;
+  transition: all 0.2s ease; /* smooth hover animation */
+  text-decoration: none;
+}
+
+.btn-primary {
+  background-color: var(--navy);
+  color: var(--white);
+}
+
+/* :hover is a "pseudo-class" — styles applied when mouse is over it */
+.btn-primary:hover {
+  background-color: var(--navy-dark);
+  transform: translateY(-1px);   /* tiny lift effect */
+  box-shadow: var(--shadow-md);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: var(--navy);
+  border: 1.5px solid var(--navy);
+}
+
+.btn-secondary:hover {
+  background-color: var(--navy);
+  color: var(--white);
+}
+
+.btn-sky {
+  background-color: var(--sky);
+  color: var(--white);
+}
+.btn-sky:hover {
+  background-color: var(--sky-dark);
+}
+
+/* ── 9. VERDICT BADGE STYLES ─────────────────────────────────
+   Used in submission tables and contest results.
+   .verdict-AC = green, .verdict-WA = red, etc.
+   ─────────────────────────────────────────────────────────── */
+.verdict {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  letter-spacing: 0.05em;
+}
+.verdict-AC      { background: #e8f7f0; color: #2d7a55; }
+.verdict-WA      { background: #fdf0f0; color: #c23a3a; }
+.verdict-TLE     { background: #fef6e8; color: #b5751a; }
+.verdict-RE      { background: #f3eeff; color: #6b41c7; }
+.verdict-Partial { background: #e8f4fd; color: #1a6ea8; }
+
+/* ── 10. PAGE LAYOUT ─────────────────────────────────────────
+   .page-with-nav is a wrapper that sits below the navbar.
+   The navbar is 64px tall, so we push content down by 64px.
+   ─────────────────────────────────────────────────────────── */
+.page-with-nav {
+  padding-top: 64px;   /* same as navbar height */
+  min-height: 100vh;
+}
+
+/* ── 11. FORM STYLES ─────────────────────────────────────────
+   Consistent input, label, and form styling.
+   ─────────────────────────────────────────────────────────── */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-md);
+}
+
+label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+input, textarea, select {
+  padding: 10px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  font-family: var(--font-body);
+  font-size: 15px;
+  color: var(--text);
+  background: var(--white);
+  transition: border-color 0.2s;
+  width: 100%;
+}
+
+/* :focus is triggered when the user clicks inside an input */
+input:focus, textarea:focus, select:focus {
+  outline: none;                       /* remove default browser outline */
+  border-color: var(--sky);            /* highlight with sky blue */
+  box-shadow: 0 0 0 3px rgba(122, 170, 206, 0.2);  /* soft glow */
+}
+
+/* ── 12. TABLE STYLES ────────────────────────────────────────
+   Used for leaderboards, submission lists, student rosters.
+   ─────────────────────────────────────────────────────────── */
+.table-wrap {
+  overflow-x: auto;  /* horizontal scroll on small screens */
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;  /* removes double borders */
+  font-size: 14px;
+}
+
+th {
+  background: var(--bg);
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 10px 14px;
+  text-align: left;
+  border-bottom: 2px solid var(--border);
+}
+
+td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+}
+
+/* Stripe every other row for readability */
+tr:nth-child(even) td {
+  background: rgba(247, 248, 240, 0.6);
+}
+
+tr:hover td {
+  background: rgba(156, 213, 255, 0.1);
+}
+
+/* ── 13. SECTION HEADERS ─────────────────────────────────────
+   Reusable section title used across dashboard pages.
+   ─────────────────────────────────────────────────────────── */
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-lg);
+}
+
+.section-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.section-subtitle {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* ── 14. STAT CARDS ──────────────────────────────────────────
+   Big number cards used on the analytics dashboard.
+   ─────────────────────────────────────────────────────────── */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: var(--space-md);
+  margin-bottom: var(--space-xl);
+}
+
+.stat-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  border-left: 4px solid var(--sky);
+}
+
+.stat-number {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.stat-label {
+  font-size: 13px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+/* ── 15. LOADING SPINNER ─────────────────────────────────────
+   Simple CSS animation for loading states.
+   @keyframes defines the animation steps.
+   ─────────────────────────────────────────────────────────── */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.spinner {
+  width: 24px;
+  height: 24px;
+  border: 3px solid var(--border);
+  border-top-color: var(--sky);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+/* ── 16. RESPONSIVE HELPERS ──────────────────────────────────
+   @media queries change styles based on screen size.
+   768px = typical tablet breakpoint.
+   ─────────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .container {
+    padding: 0 var(--space-md);
+  }
+
+  /* Stack grid columns on mobile */
+  .stat-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
